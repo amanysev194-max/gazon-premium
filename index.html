@@ -231,6 +231,79 @@ footer{flex-direction:column;text-align:center}
 </div>
 </section>
 
+<section id="calculator" style="background:#F0F6EA;padding:85px 9%;">
+  <div style="max-width:850px;margin:auto;">
+    <div class="label">ОНЛАЙН-КАЛЬКУЛЯТОР</div>
+    <h2>Рассчитайте стоимость вашего газона</h2>
+    <p class="intro" style="margin-bottom:35px;">
+      Укажите площадь участка и получите предварительный расчёт стоимости работ.
+    </p>
+
+    <div style="background:white;padding:35px;border-radius:8px;box-shadow:0 12px 35px rgba(18,59,39,.08);">
+      <label for="lawnArea" style="display:block;font-weight:700;margin-bottom:12px;">
+        Площадь участка, м²
+      </label>
+
+      <input
+        id="lawnArea"
+        type="number"
+        min="1"
+        max="100000"
+        value="100"
+        placeholder="Например, 300"
+        style="width:100%;padding:17px;border:1px solid #d8e2d4;border-radius:4px;font-size:20px;margin-bottom:25px;"
+      >
+
+      <div style="background:#123B27;color:white;padding:25px;border-radius:5px;">
+        <div style="font-size:13px;color:#c5d4a5;margin-bottom:8px;">
+          ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ РАБОТ
+        </div>
+        <div id="lawnPrice" style="font-size:38px;font-weight:700;">
+          20 000 ₽
+        </div>
+        <div style="font-size:13px;color:#d6e1d5;margin-top:8px;">
+          200 ₽ за 1 м²
+        </div>
+      </div>
+
+      <div style="margin-top:25px;font-size:14px;line-height:1.8;color:#647568;">
+        <strong style="color:#123B27;">В стоимость входит:</strong>
+        подготовка существующего грунта, выравнивание участка и посев газона.
+        <br><br>
+        <strong style="color:#123B27;">Оплачивается отдельно:</strong>
+        семена, доставка дополнительной земли и её распределение по участку.
+      </div>
+
+      <a href="tel:+79965647891" class="button" style="margin-top:25px;">
+        УТОЧНИТЬ СТОИМОСТЬ
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const area = document.getElementById('lawnArea');
+  const price = document.getElementById('lawnPrice');
+
+  function calculate(){
+    let value = Number(area.value);
+    if(!Number.isFinite(value) || value < 1){
+      price.textContent = '—';
+      return;
+    }
+    if(value > 100000){
+      price.textContent = 'Уточните площадь';
+      return;
+    }
+    price.textContent = (value * 200).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  area.addEventListener('input', calculate);
+  calculate();
+})();
+</script>
+
 <section class="contact" id="contacts">
 <div class="label">СДЕЛАЕМ ПЕРВЫЙ ШАГ</div>
 <h2>Обсудим ваш будущий газон?</h2>
