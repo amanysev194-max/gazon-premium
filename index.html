@@ -4,116 +4,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Посев газона в Нижнем Новгороде | Gazon Premium</title>
-<meta name="description" content="Профессиональный посев газона в Нижнем Новгороде и области. Подготовка участка, посев травы и создание красивого зелёного газона.">
-<meta name="theme-color" content="#173b2b">
+
+<title>Посев газона в Нижнем Новгороде и области — GAZON PREMIUM</title>
+<meta name="description" content="Профессиональный посев газона в Нижнем Новгороде и Нижегородской области. Подготовка участка, выравнивание грунта, подбор травосмеси и посев газонной травы.">
+<meta name="theme-color" content="#142b20">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+--dark:#142b20;
+--green:#294b35;
+--accent:#c5d4a5;
+--cream:#f5f5ef;
+--text:#25342a;
+--muted:#737d73;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#26352c;background:#fff;line-height:1.6}
-header{position:absolute;top:0;left:0;width:100%;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;color:white;z-index:2}
-.logo{font-size:24px;font-weight:bold;letter-spacing:2px}
-nav a{color:white;text-decoration:none;margin-left:25px;font-size:14px}
-.hero{min-height:720px;background:linear-gradient(90deg,rgba(8,29,18,.78),rgba(8,29,18,.15)),url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=2000&q=90') center/cover;display:flex;align-items:center;padding:130px 9% 80px;color:white}
-.hero-content{max-width:720px}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#c6d9a9;margin-bottom:22px}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.08;margin-bottom:25px;font-weight:600}
-.hero p{font-size:19px;max-width:560px;color:#e5e9df;margin-bottom:35px}
-.btn{display:inline-block;background:#b5ce8b;color:#173b2b;text-decoration:none;padding:17px 30px;font-weight:bold;border-radius:3px}
-section{padding:90px 9%}
-.section-label{color:#78915d;text-transform:uppercase;letter-spacing:3px;font-size:12px;margin-bottom:15px}
-h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin-bottom:20px;color:#20382a}
-.intro{max-width:700px;color:#657168;font-size:17px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:45px}
-.service{background:#f5f7f2;padding:35px 28px;border-bottom:3px solid #a9c184}
-.service h3{font-size:21px;margin-bottom:12px}
-.service p{color:#68746b;font-size:15px}
-.why{background:#edf2e8}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:40px}
-.why-item h3{margin-bottom:10px;font-size:20px}
-.why-item p{color:#657168}
-.contact{text-align:center;background:#173b2b;color:white}
-.contact h2{color:white}
-.contact p{color:#d8e2d5;margin:0 auto 30px;max-width:600px}
-footer{background:#10291e;color:#bdc9bd;padding:25px 9%;font-size:13px;text-align:center}
-@media(max-width:750px){
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none}
+header{
+position:absolute;top:0;left:0;width:100%;z-index:5;
+padding:27px 7%;display:flex;justify-content:space-between;
+align-items:center;color:white;border-bottom:1px solid rgba(255,255,255,.2)
+}
+.logo{font-size:21px;letter-spacing:3px;font-weight:700}
+.logo span{display:block;font-size:9px;letter-spacing:4px;font-weight:400;margin-top:3px;color:var(--accent)}
+nav{display:flex;gap:30px}
+nav a{font-size:13px;color:#fff;transition:.3s}
+nav a:hover{color:var(--accent)}
+.header-phone{color:white;font-size:14px;font-weight:600}
+.hero{
+min-height:760px;display:flex;align-items:center;color:white;
+padding:150px 9% 100px;
+background:linear-gradient(90deg,rgba(10,29,19,.83),rgba(10,29,19,.18)),
+url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+.hero-content{max-width:760px}
+.eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:27px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(45px,6.5vw,82px);line-height:1.08;margin-bottom:27px}
+.hero p{font-size:18px;line-height:1.8;color:#e2e9df;max-width:570px;margin-bottom:38px}
+.button{
+display:inline-block;background:var(--accent);color:var(--dark);
+padding:17px 29px;font-size:13px;font-weight:700;letter-spacing:.5px;
+transition:.3s
+}
+.button:hover{background:white;transform:translateY(-2px)}
+.hero-note{margin-top:45px;font-size:12px;color:#d1ddcd;letter-spacing:1px}
+section{padding:105px 9%}
+.section-top{max-width:730px}
+.label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#829568;margin-bottom:18px}
+h2{font-size:clamp(34px,4.5vw,54px);line-height:1.18;color:var(--dark);margin-bottom:23px}
+.intro{font-size:16px;line-height:1.9;color:var(--muted)}
+.services{background:var(--cream)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:55px}
+.service-card{background:white;min-height:260px;padding:35px 30px;border-bottom:3px solid var(--accent)}
+.service-number{font-size:12px;letter-spacing:2px;color:#91a27a;margin-bottom:35px}
+.service-card h3{font-size:25px;color:var(--dark);margin-bottom:15px}
+.service-card p{font-size:14px;line-height:1.8;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-image{
+min-height:490px;
+background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+.about-text p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.advantages{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+.advantage{border-top:1px solid #dce2d8;padding-top:17px}
+.advantage strong{display:block;color:var(--dark);font-size:15px;margin-bottom:7px}
+.advantage span{font-size:13px;color:var(--muted)}
+.process{background:var(--dark);color:white}
+.process h2{color:white}
+.process .intro{color:#c4cec4}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:55px}
+.process-item{border-top:1px solid #607364;padding-top:22px}
+.process-item b{font-size:13px;color:var(--accent);letter-spacing:2px}
+.process-item h3{font-size:22px;margin:22px 0 12px;color:white}
+.process-item p{font-size:13px;line-height:1.8;color:#c1cbc1}
+.contact{
+text-align:center;
+background:linear-gradient(rgba(15,39,25,.82),rgba(15,39,25,.82)),
+url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85') center/cover;
+color:white
+}
+.contact h2{color:white;max-width:750px;margin:0 auto 20px}
+.contact p{color:#e0e8dc;max-width:600px;margin:0 auto 32px;line-height:1.8}
+.contact .label{color:var(--accent)}
+.contact-phone{display:block;color:white;font-size:27px;margin-top:28px;font-weight:600}
+footer{background:#0d2017;color:#b9c5b9;padding:30px 9%;display:flex;justify-content:space-between;gap:20px;font-size:12px}
+footer a{color:var(--accent)}
+@media(max-width:850px){
 header{padding:20px 6%}
 nav{display:none}
-.hero{min-height:650px;padding:120px 7% 70px}
-section{padding:65px 7%}
-.services,.why-grid{grid-template-columns:1fr}
+.header-phone{font-size:12px}
+.hero{min-height:700px;padding:140px 7% 80px}
+section{padding:75px 7%}
+.service-grid{grid-template-columns:1fr}
+.about-grid{grid-template-columns:1fr;gap:35px}
+.about-image{min-height:330px}
+.process-grid{grid-template-columns:1fr 1fr}
+footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+.logo{font-size:17px}
+.header-phone{font-size:11px}
+.hero{min-height:650px}
+.hero p{font-size:16px}
+.process-grid{grid-template-columns:1fr}
+.advantages{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">GAZON PREMIUM</div>
+<a class="logo" href="#">GAZON PREMIUM<span>СОЗДАЁМ КРАСИВЫЕ ГАЗОНЫ</span></a>
 <nav>
 <a href="#services">Услуги</a>
-<a href="#about">Преимущества</a>
+<a href="#about">О нас</a>
+<a href="#process">Этапы работы</a>
 <a href="#contacts">Контакты</a>
 </nav>
+<a class="header-phone" href="tel:+79965647891">+7 (996) 564-78-91</a>
 </header>
 
 <main>
+
 <div class="hero">
 <div class="hero-content">
-<div class="eyebrow">Искусство красивого участка</div>
-<h1>Идеальный газон начинается с правильного посева</h1>
-<p>Профессиональный посев газона в Нижнем Новгороде и области. Создаём густое, ровное и красивое травяное покрытие.</p>
-<a class="btn" href="#contacts">Обсудить мой участок</a>
+<div class="eyebrow">GAZON PREMIUM · НИЖНИЙ НОВГОРОД</div>
+<h1>Газон, который меняет пространство</h1>
+<p>Профессиональный посев газона под ключ. Подготавливаем участок и создаём основу для густого, ровного и красивого зелёного покрытия.</p>
+<a class="button" href="#contacts">ОБСУДИТЬ МОЙ УЧАСТОК</a>
+<div class="hero-note">НИЖНИЙ НОВГОРОД И НИЖЕГОРОДСКАЯ ОБЛАСТЬ</div>
 </div>
 </div>
 
-<section id="services">
-<div class="section-label">Наши услуги</div>
-<h2>Создаём газон с нуля</h2>
-<p class="intro">Комплексный подход к посеву газона — от подготовки почвы до равномерного распределения семян.</p>
-<div class="services">
-<div class="service">
-<h3>Подготовка участка</h3>
-<p>Подготовка грунта, выравнивание поверхности и создание основы для будущего газона.</p>
+<section class="services" id="services">
+<div class="section-top">
+<div class="label">НАШИ УСЛУГИ</div>
+<h2>Правильный газон начинается с подготовки</h2>
+<p class="intro">Каждый участок требует индивидуального подхода. Выполняем необходимые работы, чтобы создать качественную основу для будущего газона.</p>
 </div>
-<div class="service">
+<div class="service-grid">
+<div class="service-card">
+<div class="service-number">01 / ПОДГОТОВКА</div>
+<h3>Подготовка грунта</h3>
+<p>Подготовка поверхности, обработка почвы и создание условий для равномерного прорастания травы.</p>
+</div>
+<div class="service-card">
+<div class="service-number">02 / ПЛАНИРОВКА</div>
+<h3>Выравнивание участка</h3>
+<p>Планировка территории и выравнивание грунта перед устройством посевного газона.</p>
+</div>
+<div class="service-card">
+<div class="service-number">03 / ПОСЕВ</div>
 <h3>Посев газона</h3>
-<p>Подбор травосмеси и равномерный посев с учётом особенностей участка.</p>
-</div>
-<div class="service">
-<h3>Создание газона</h3>
-<p>Работы для получения ровного и привлекательного зелёного покрытия.</p>
+<p>Подбор подходящей травосмеси и равномерный посев с учётом особенностей участка.</p>
 </div>
 </div>
 </section>
 
-<section class="why" id="about">
-<div class="section-label">Почему выбирают нас</div>
-<h2>Внимание к каждой детали</h2>
-<div class="why-grid">
-<div class="why-item">
-<h3>Аккуратная работа</h3>
-<p>Бережно работаем на участке, учитывая дорожки, деревья и существующие посадки.</p>
+<section id="about">
+<div class="about-grid">
+<div class="about-image"></div>
+<div class="about-text">
+<div class="label">НАШ ПОДХОД</div>
+<h2>Красивый результат складывается из деталей</h2>
+<p>Качественный посев газона — это не просто распределение семян по земле. Важны подготовка участка, состояние грунта, выбор травосмеси и соблюдение технологии работ.</p>
+<p>Мы уделяем внимание особенностям территории и подбираем решение под конкретную задачу.</p>
+<div class="advantages">
+<div class="advantage"><strong>Индивидуальный подход</strong><span>Учитываем особенности участка</span></div>
+<div class="advantage"><strong>Аккуратность</strong><span>Бережно относимся к территории</span></div>
+<div class="advantage"><strong>Понятная смета</strong><span>Обсуждаем состав работ заранее</span></div>
+<div class="advantage"><strong>Выезд по области</strong><span>Нижний Новгород и область</span></div>
 </div>
-<div class="why-item">
-<h3>Продуманный подход</h3>
-<p>Учитываем состояние почвы, рельеф и условия будущего роста травы.</p>
 </div>
-<div class="why-item">
-<h3>Работа по области</h3>
-<p>Выезжаем по Нижнему Новгороду и Нижегородской области.</p>
+</div>
+</section>
+
+<section class="process" id="process">
+<div class="label">КАК МЫ РАБОТАЕМ</div>
+<h2>От первого обращения до посева</h2>
+<p class="intro">Понятный порядок работы и согласование основных этапов до начала работ.</p>
+<div class="process-grid">
+<div class="process-item">
+<b>01</b>
+<h3>Заявка</h3>
+<p>Обсуждаем задачу, площадь и особенности участка.</p>
+</div>
+<div class="process-item">
+<b>02</b>
+<h3>Оценка</h3>
+<p>Определяем объём необходимых работ и стоимость.</p>
+</div>
+<div class="process-item">
+<b>03</b>
+<h3>Подготовка</h3>
+<p>Готовим поверхность и грунт к посеву.</p>
+</div>
+<div class="process-item">
+<b>04</b>
+<h3>Посев</h3>
+<p>Выполняем посев газонной травы на участке.</p>
 </div>
 </div>
 </section>
 
 <section class="contact" id="contacts">
-<div class="section-label">Свяжитесь с нами</div>
-<h2>Ваш будущий газон начинается здесь</h2>
-<p>Расскажите о своём участке — обсудим задачу и подготовим предварительный расчёт стоимости.</p>
-<a class="btn" href="tel:+79965647891">Позвонить</a>
+<div class="label">СДЕЛАЕМ ПЕРВЫЙ ШАГ</div>
+<h2>Обсудим ваш будущий газон?</h2>
+<p>Позвоните нам и расскажите об участке. Обсудим задачу, объём работ и предварительную стоимость.</p>
+<a class="button" href="tel:+79965647891">ПОЗВОНИТЬ И ОБСУДИТЬ</a>
+<a class="contact-phone" href="tel:+79965647891">+7 (996) 564-78-91</a>
 </section>
+
 </main>
 
-<footer>GAZON PREMIUM · Посев газона · Нижний Новгород и область</footer>
+<footer>
+<div>© 2026 GAZON PREMIUM</div>
+<div>Посев газона · Нижний Новгород и область</div>
+</footer>
 
 </body>
 </html>
