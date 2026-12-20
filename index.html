@@ -334,5 +334,63 @@ footer{flex-direction:column;text-align:center}
 <div>Посев газона · Нижний Новгород и область</div>
 </footer>
 
+<script>
+document.getElementById('lawnForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('lawnName').value.trim();
+  const tel = document.getElementById('lawnTel').value.trim();
+  const area = Number(document.getElementById('lawnArea').value);
+  const status = document.getElementById('lawnStatus');
+  const button = document.getElementById('lawnSubmit');
+
+  if (!name || !tel || !Number.isFinite(area) || area < 1 || area > 100000) {
+    status.textContent = 'Проверьте имя, телефон и площадь участка.';
+    return;
+  }
+
+  const price = area * 200;
+
+  const request = {
+    name: name,
+    tel: tel,
+    service: 'GAZON PREMIUM — посев газона',
+    message:
+      'Заявка с сайта GAZON PREMIUM\n' +
+      'Площадь участка: ' + area + ' м²\n' +
+      'Предварительная стоимость: ' +
+      price.toLocaleString('ru-RU') + ' ₽\n' +
+      'Цена: 200 ₽/м². Семена и дополнительные земляные работы оплачиваются отдельно.'
+  };
+
+  button.disabled = true;
+  button.textContent = 'ОТПРАВКА...';
+  status.textContent = 'Отправляем заявку...';
+
+  try {
+    await fetch(
+      'https://script.google.com/macros/s/AKfycbwCc18bYAcbiPP5DxzhRKi11mMu2yJ_h5Dg2Awueyi5FrBt-h5ZwWJ7y41MpBP69wQ6VA/exec',
+      {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(request)
+      }
+    );
+
+    status.textContent = 'Заявка отправлена! Ожидайте звонка.';
+    document.getElementById('lawnForm').reset();
+
+  } catch (error) {
+    status.textContent = 'Не удалось отправить заявку. Позвоните нам.';
+  }
+
+  button.disabled = false;
+  button.textContent = 'ОТПРАВИТЬ ЗАЯВКУ';
+});
+</script>
+
 </body>
 </html>
