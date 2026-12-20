@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://amanysev194-max.github.io/gazon-premium/sitemap.xml
