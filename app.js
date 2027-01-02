@@ -2,7 +2,9 @@
 
 const CONFIG = {
   rate: 200,
-  maxArea: 100000
+  maxArea: 100000,
+  // Existing public Google Apps Script endpoint, verified in original site's code.
+  endpoint: 'https://script.google.com/macros/s/AKfycbwCc18bYAcbiPP5DxzhRKi11mMu2yJ_h5Dg2Awueyi5FrBt-h5ZwWJ7y41MpBP69wQ6VA/exec'
 };
 
 const $ = id => document.getElementById(id);
@@ -54,8 +56,36 @@ menu.addEventListener('click', () => { const opened=nav.classList.toggle('open')
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenu(); });
 
-const form = $('leadForm'), status = $('formStatus');
-// Online submissions are paused until the destination is confirmed.
-form.addEventListener('submit', e => e.preventDefault());
-form.querySelectorAll('input, textarea, button').forEach(el => { el.disabled = true; });
-status.textContent = 'Онлайн-приём заявок временно недоступен. Позвоните +7 (996) 564-78-91, чтобы обсудить участок.';
+const form=$('leadForm'), status=$('formStatus'), submit=form.querySelector('button[type=submit]');
+let pending=false;
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(pending) return;
+  if(!form.reportValidity()) return;
+  const m2=readArea();
+  if(m2===null) { area.reportValidity(); area.focus(); return; }
+  const name=$('name').value.trim(), phone=$('phone').value.trim();
+  const digits=phone.replace(/\D/g,'');
+  if(!name || !/^[+\d\s().-]+$/.test(phone) || digits.length < 10 || digits.length > 15){
+    status.textContent='Укажите имя и корректный номер телефона.'; return;
+  }
+  if(form.elements.website.value) return;
+  if(location.protocol === 'file:' || ['localhost','127.0.0.1'].includes(location.hostname)) {
+    status.textContent='Режим предварительного просмотра: заявка не отправлена. После публикации на HTTPS форма будет работать.'; return;
+  }
+  const payload={
+    name, tel:phone, service:'GAZON PREMIUM — посев газона',
+    message:'Заявка с сайта GAZON PREMIUM\nПлощадь: '+format(m2)+' м²\nПредварительная стоимость: '+format(m2*CONFIG.rate)+' ₽\nЦена: 200 ₽/м². Семена, привозная земля и её распределение оплачиваются отдельно.\nКомментарий: '+($('comment').value.trim()||'Не указан')
+  };
+  pending=true; submit.disabled=true; submit.textContent='Отправляем…'; status.textContent='';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),15000);
+  try{
+    // Existing GAS deployment has no readable cross-origin response.
+    // Avoid claiming delivery or resetting the form until actual confirmation is possible.
+    await fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:controller.signal});
+    status.textContent='Запрос отправлен, но подтверждение доставки недоступно. Если не перезвоним, свяжитесь с нами по телефону.';
+  }catch(err){
+    status.textContent='Не удалось подтвердить отправку. Позвоните +7 (996) 564-78-91, чтобы оставить заявку.';
+  }finally{clearTimeout(timer);pending=false;submit.disabled=false;submit.textContent='Отправить заявку ↗';}
+});
